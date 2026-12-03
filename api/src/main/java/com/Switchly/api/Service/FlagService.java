@@ -23,7 +23,7 @@ public class FlagService {
     public Flag create(UUID projectId,String key,String name){
         Project project=projectService.getByProjectId(projectId);
 
-        if(flagRepository.existsByProjectIdandKey(projectId,key)){
+        if(flagRepository.existsByProjectIdAndKey(projectId,key)){
             throw new ConflictException( "flag with project id "+projectId +"and key"+key+"already exists");
         }
 
@@ -32,13 +32,13 @@ public class FlagService {
     }
 
     public Flag getFlagById(UUID flagId){
-        return flagRepository.getFlagById(flagId).orElseThrow(()->new NotFoundException("flag with flag id"+flagId+"not found "));
+        return flagRepository.findById(flagId).orElseThrow(()->new NotFoundException("flag with flag id"+flagId+"not found "));
 
     }
 
     public List<Flag> findAllFlagsForProjectId(UUID projectId){
         projectService.getByProjectId(projectId);
-         return flagRepository.getAllFlagForProjectId(projectId);
+         return flagRepository.findByProjectId(projectId);
     }
 
     public Flag setEnabled(UUID flagId,boolean enabled){
@@ -48,8 +48,8 @@ public class FlagService {
     }
 
     public void deleteFlagById(UUID flagId){
-        flagRepository.getFlagById(flagId).orElseThrow(()->new NotFoundException("flag not found for id"+flagId));
-        flagRepository.deleteFlagById(flagId);
+        flagRepository.findById(flagId).orElseThrow(()->new NotFoundException("flag not found for id"+flagId));
+        flagRepository.deleteById(flagId);
     }
 
 

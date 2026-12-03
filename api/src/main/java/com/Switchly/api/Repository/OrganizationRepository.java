@@ -1,15 +1,14 @@
 package com.Switchly.api.Repository;
 
 import com.Switchly.api.Model.Organization;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface OrganizationRepository {
-     Organization save(Organization organization);
+@Repository
+public interface OrganizationRepository extends JpaRepository<Organization,UUID> {
 
-    Optional<Organization> findOrganizationById(UUID id);
-
-    List<Organization> findAll();
 }

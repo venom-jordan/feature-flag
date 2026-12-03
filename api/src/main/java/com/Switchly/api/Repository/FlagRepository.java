@@ -1,20 +1,17 @@
 package com.Switchly.api.Repository;
 
 import com.Switchly.api.Model.Flag;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface FlagRepository {
-    Flag save(Flag flag);
 
-    Optional<Flag> getFlagById(UUID id);
 
-    List<Flag> getAllFlagForProjectId(UUID projectId);
+public interface FlagRepository extends JpaRepository<Flag, UUID> {
 
-    boolean existsByProjectIdandKey(UUID projectId,String key);
+    List<Flag> findByProjectId(UUID projectId);
 
-    void deleteFlagById(UUID id);
-
+    boolean existsByProjectIdAndKey(UUID projectId, String key);
 }

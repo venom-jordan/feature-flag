@@ -32,7 +32,7 @@ public class ProjectController {
         return projectService.getAllProjectForOrganization(orgId);
     }
 
-    @GetMapping("/orgs/{orgId}/projects/{projectId}")
+    @GetMapping("/projects/{projectId}")
     public Project getProjectById( @PathVariable UUID projectId){
 
         return projectService.getByProjectId(projectId);
