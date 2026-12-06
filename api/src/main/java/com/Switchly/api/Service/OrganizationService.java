@@ -24,7 +24,7 @@ public class OrganizationService {
         return organizationRepository.save(organization);
     }
 
-    public Organization getOrganizationById(UUID id){
+    public Organization getById(UUID id){
         return organizationRepository.findById(id).orElseThrow(()->new NotFoundException("Organization" + id+ "not found"));
     }
 

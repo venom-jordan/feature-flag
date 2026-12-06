@@ -32,7 +32,7 @@ public class OrganizationController {
     }
     @GetMapping("/{orgId}")
     public Organization getById(@PathVariable UUID orgId){
-         return organizationService.getOrganizationById(orgId);
+         return organizationService.getById(orgId);
     }
 
 }

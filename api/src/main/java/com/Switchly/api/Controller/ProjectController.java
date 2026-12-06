@@ -29,12 +29,12 @@ public class ProjectController {
 
     @GetMapping("/orgs/{orgId}/projects")
     public List<Project> getAllProjectForOrganization( @PathVariable UUID orgId){
-        return projectService.getAllProjectForOrganization(orgId);
+        return projectService.getAllForOrganization(orgId);
     }
 
     @GetMapping("/projects/{projectId}")
     public Project getProjectById( @PathVariable UUID projectId){
 
-        return projectService.getByProjectId(projectId);
+        return projectService.getById(projectId);
     }
 }

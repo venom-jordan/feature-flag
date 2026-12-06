@@ -1,13 +1,19 @@
 package com.Switchly.api.Controller;
 
-
-import com.Switchly.api.Model.Flag;
-import com.Switchly.api.Service.FlagService;
 import com.Switchly.api.dto.CreateFlagRequest;
+import com.Switchly.api.dto.FlagResponse;
 import com.Switchly.api.dto.UpdateFlagStateRequest;
+import com.Switchly.api.Service.FlagService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,37 +21,33 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1")
 public class FlagController {
-    FlagService flagService;
 
-     public FlagController(FlagService flagService){
-         this.flagService=flagService;
-     }
-     @PostMapping("/projects/{projectId}/flags")
-     @ResponseStatus(HttpStatus.CREATED)
-     public Flag create(@PathVariable UUID projectId, @Valid @RequestBody CreateFlagRequest request){
-         return flagService.create(projectId,request.key(),request.name());
-     }
-     @GetMapping("/projects/{projectId}/flags")
-     public List<Flag> getAllFlagsForProjectId(@PathVariable  UUID projectId){
-        return flagService.findAllFlagsForProjectId(projectId);
-     }
+    private final FlagService flagService;
 
-     @GetMapping("/flags/{flagId}")
-    public Flag getFlagById(@PathVariable UUID flagId){
-         return flagService.getFlagById(flagId);
-     }
+    public FlagController(FlagService flagService) {
+        this.flagService = flagService;
+    }
 
-     @PutMapping("/flags/{flagId}/state")
-    public Flag setState(@PathVariable UUID flagId,@Valid @RequestBody UpdateFlagStateRequest request){
-         return flagService.setEnabled(flagId, request.state());
-     }
+    @PostMapping("/projects/{projectId}/flags")
+    @ResponseStatus(HttpStatus.CREATED)
+    public FlagResponse create(@PathVariable UUID projectId, @Valid @RequestBody CreateFlagRequest request) {
+        return flagService.create(projectId, request.key(), request.name());
+    }
 
-     @DeleteMapping("/flags/{flagId}")
-     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteFlagById(@PathVariable UUID flagId){
-         flagService.deleteFlagById(flagId);
-     }
+    @GetMapping("/projects/{projectId}/flags")
+    public List<FlagResponse> getAllForProject(@PathVariable UUID projectId) {
+        return flagService.getAllForProject(projectId);
+    }
 
+    @GetMapping("/flags/{flagId}")
+    public FlagResponse getById(@PathVariable UUID flagId) {
+        return flagService.getById(flagId);
+    }
 
-
+    @PutMapping("/flags/{flagId}/environments/{environmentId}")
+    public FlagResponse setState(@PathVariable UUID flagId,
+                                 @PathVariable UUID environmentId,
+                                 @Valid @RequestBody UpdateFlagStateRequest request) {
+        return flagService.setEnabled(flagId, environmentId, request.enabled());
+    }
 }
